@@ -1,0 +1,19 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Главная — Таежные ягоды{% endblock %}
+
+{% block content %}
+    <div class="welcome-box">
+<div style="width: 100%; height: 160px; border-radius: 10px; overflow: hidden; margin-bottom: 15px;">
+    <img src="{% static 'banner.jpg' %}"
+         alt="Баннер Таежные ягоды"
+         style="width: 100%; height: 100%; object-fit: cover; display: block;">
+</div>
+
+        <h1>Истинный вкус северной тайги</h1>
+        <p>Натуральные эко-сладости из самого сердца дикой тайги. Прямые поставки от локальных поставщиков.</p>
+        <p>Сейчас на нашей витрине доступно сортов ягод: <strong>{{ total_count }}</strong></p>
+        <a href="{% url 'shop:berry_list' %}" class="btn-catalog">Перейти в каталог ягод →</a>
+    </div>
+{% endblock %}

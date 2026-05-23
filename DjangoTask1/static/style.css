@@ -1,0 +1,227 @@
+/* ОБНУЛЕНИЕ БРАУЗЕРНЫХ СТИЛЕЙ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+    color: #2c3e50;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 !important;
+}
+
+/* ШАПКА САЙТА С ОТСТУПАМИ И ВЫРАВНИВАНИЕМ */
+.header {
+    background: #1b5e20;
+    color: #ffffff;
+    padding: 10px 25px 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Центрирует и логотип, и ссылки строго по одной горизонтальной оси */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 0px auto 0 auto !important;
+    border-radius: 0 0 12px 12px;
+}
+
+/* СТИЛИЗАЦИЯ ТЕКСТА И ЗАЗОРА У ЛОГОТИПА */
+.header-logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px !important;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+}
+
+.header-nav a {
+    color: #ffffff !important;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Эффект подсвечивания при наведении на ссылку в шапке */
+.header-nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* СТРУКТУРА КАТАЛОГА */
+.main-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 15px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 10px auto;
+    padding: 0 15px;
+}
+
+/* БОКОВОЕ МЕНЮ КАТАЛОГА */
+.sidebar {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+.sidebar h3 {
+    font-size: 1rem;
+    color: #37474f;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #c8e6c9;
+}
+
+.category-list { list-style: none; }
+.category-list li { margin-bottom: 4px; }
+.category-list a {
+    display: block;
+    padding: 6px 12px;
+    color: #455a64;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    background: #f8f9fa;
+    font-size: 0.9rem;
+}
+.category-list a:hover, .category-list .active { background: #2e7d32; color: #ffffff; }
+
+/* ВИТРИНА ТОВАРОВ */
+.catalog-section h1 { font-size: 1.4rem; color: #1b5e20; margin-bottom: 10px; }
+.berry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+/* КАРТОЧКА ТОВАРА */
+.berry-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+.card-img-wrapper { width: 100%; height: 140px; background: #eaeded; }
+.card-img { width: 100%; height: 100%; object-fit: cover; }
+.card-content { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; }
+.card-content h2 a { color: #2e7d32; text-decoration: none; font-size: 1.1rem; }
+.card-weight { font-size: 0.8rem; color: #78909c; margin-bottom: 2px; }
+.card-price { font-size: 1.2rem; font-weight: bold; color: #e65100; margin-top: auto; padding-top: 4px; }
+.card-supplier { font-size: 0.7rem; color: #90a4ae; margin-top: 4px; }
+
+/* СТИЛИ ГЛАВНОЙ СТРАНИЦЫ */
+.welcome-box {
+    background: #ffffff;
+    padding: 0 0 25px 0;
+    width: 100%;
+    max-width: 1050px;
+    margin: 10px auto !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    overflow: hidden;
+}
+
+.welcome-box div[style*="height: 160px"] {
+    width: 100% !important;
+    height: 320px !important;
+    border-radius: 12px 12px 0 0 !important;
+    margin-bottom: 20px !important;
+}
+
+.welcome-box h1 { color: #1b5e20; margin-bottom: 10px; font-size: 2rem; padding: 0 20px; }
+.welcome-box p { color: #546e7a; line-height: 1.6; margin-bottom: 15px; font-size: 1rem; padding: 0 40px; }
+.btn-catalog { display: inline-block; background: #2e7d32; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 1rem; margin-top: 10px; }
+
+/* СТРАНИЦА ДЕТАЛЬНОГО ПРОСМОТРА */
+.detail-box { background: #ffffff; padding: 25px; width: 100%; max-width: 750px; margin: 15px auto !important; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: left; }
+.detail-img-wrapper { width: 100%; height: 280px; border-radius: 8px; overflow: hidden; margin-bottom: 15px; background: #eaeded; }
+.detail-img { width: 100%; height: 100%; object-fit: cover; }
+.detail-title { font-size: 1.8rem; color: #1b5e20; margin-bottom: 8px; }
+.detail-desc { font-size: 0.95rem; line-height: 1.6; color: #37474f; margin: 15px 0; padding: 10px; background: #f1f8e9; border-left: 4px solid #2e7d32; border-radius: 0 6px 6px 0; }
+.supplier-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #ffffff; }
+.supplier-table th, .supplier-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e0e0e0; font-size: 0.9rem; }
+.supplier-table th { background: #e8f5e9; color: #1b5e20; font-weight: bold; }
+.back-link { display: inline-block; margin-bottom: 12px; font-weight: 600; font-size: 0.9rem; }
+
+/* КОМПАКТНЫЙ ПОДВАЛ (ПОЛ) */
+.footer {
+    background: #263238;
+    color: #b0bec5;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.8rem;
+    margin: auto auto 0 auto;
+    width: 100%;
+    max-width: 1100px;
+    border-top: 4px solid #1b5e20;
+    border-radius: 12px 12px 0 0;
+}
+
+/* Центрируем заголовки отзывов */
+.detail-box h3, .detail-box h4 {
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: left;
+}
+
+/* Сжимаем и центрируем каждый блок отзыва */
+.detail-box > div {
+    width: 100%;
+    max-width: 600px;
+    margin: 15px auto 0 auto !important;
+}
+
+/* Сжимаем и центрируем форму отправки комментария */
+.detail-box > form {
+    width: 100%;
+    max-width: 600px;
+    margin: 15px auto 0 auto !important;
+}
+
+.detail-box .form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+/* Кнопка отправки отзыва */
+.detail-box form button[type="submit"] {
+    display: block;
+    margin: 15px 0 0 0;
+}
+
+/* для всех текстовых полей на сайте */
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    margin-top: 5px;
+}

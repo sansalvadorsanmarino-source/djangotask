@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Таежные ягоды{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ШАПКА-->
+<header class="header">
+<div class="header-logo">
+    <img src="{% static 'logo.svg' %}" alt="Логотип" style="width: 80px; height: 80px; object-fit: contain; display: block;">
+    <span>Таежные ягоды</span>
+</div>
+    <nav class="header-nav">
+        <a href="{% url 'shop:main_page' %}">Главная</a>
+        <a href="{% url 'shop:berry_list' %}">Каталог</a>
+    </nav>
+</header>
+    {% block main_layout %}
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    {% endblock %}
+
+    <!-- ПОЛ -->
+    <footer class="footer">
+        <p>© 2026 Интернет-магазин «Таежные ягоды». Все права защищены. Поставки от проверенных поставщиков.</p>
+    </footer>
+
+</body>
+</html>

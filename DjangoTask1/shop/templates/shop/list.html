@@ -1,0 +1,50 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Каталог ягод — Таежные ягоды{% endblock %}
+
+{% block main_layout %}
+    <div class="main-container">
+
+        <aside class="sidebar">
+            <h3>🏷️ Категории ягод</h3>
+            <ul class="category-list">
+                <li><a href="{% url 'shop:berry_list' %}" class="{% if not selected_category %}active{% endif %}">Все ягоды</a></li>
+                {% for cat in categories %}
+                    <li><a href="?category={{ cat.slug }}" class="{% if selected_category == cat.slug %}active{% endif %}">{{ cat.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <main class="catalog-section">
+            <h1>📦 Наша витрина</h1>
+
+<!--            {% if user.is_authenticated %}-->
+<!--                <a href="{% url 'shop:berry_create' %}" class="btn-add">➕ Добавить новый сорт</a>-->
+<!--            {% endif %}-->
+
+            <div class="berry-grid">
+                {% for berry in berries %}
+                    <div class="berry-card">
+                        <div class="card-img-wrapper">
+    {% if berry.image %}
+        <a href="{% url 'shop:berry_detail' berry.slug %}">
+            <img src="{{ berry.image.url }}" alt="{{ berry.name }}" class="card-img">
+        </a>
+    {% else %}
+        <div style="text-align:center; padding-top:85px; color:#90a4ae; font-size:0.9rem;">Нет фотографии</div>
+    {% endif %}
+</div>
+                        <div class="card-content">
+                            <h2><a href="{% url 'shop:berry_detail' berry.slug %}">{{ berry.name }}</a></h2>
+                            <div class="card-weight">📦 Упаковка: {{ berry.weight }} г</div>
+                            <div class="card-price">{{ berry.price }} ₽</div>
+                            <div class="card-supplier">🚜 Поставщик: {{ berry.supplier.company_name }}</div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>Товары в данной категории временно отсутствуют.</p>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+{% endblock %}

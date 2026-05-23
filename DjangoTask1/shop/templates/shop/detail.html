@@ -1,0 +1,98 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ berry.name }} — Карточка товара{% endblock %}
+
+{% block content %}
+    <div class="detail-box">
+        <a href="{% url 'shop:berry_list' %}" class="back-link">← Вернуться в каталог</a>
+
+        <div class="detail-img-wrapper">
+            {% if berry.image %}
+                <img src="{{ berry.image.url }}" alt="{{ berry.name }}" class="detail-img">
+            {% else %}
+                <div style="text-align:center; padding-top:170px; color:#90a4ae;">Фото отсутствует</div>
+            {% endif %}
+        </div>
+
+        <h1 class="detail-title">{{ berry.name }}</h1>
+        <div class="card-weight">⚖️ Фасовка: {{ berry.weight }} г | Остаток: {{ berry.stock }} шт.</div>
+        <div class="card-price" style="font-size: 1.8rem;">{{ berry.price }} ₽</div>
+
+        <!-- Кнопка заказа лакомства -->
+        <div style="margin: 15px 0;">
+            {% if berry.stock > 0 %}
+                <a href="{% url 'shop:order_create' berry.id %}" class="btn-catalog" style="background: #2e7d32; display: inline-block; padding: 12px 35px; text-decoration: none; color: white; border-radius: 6px; font-weight: bold;">Заказать лакомство</a>
+            {% else %}
+                <span style="background: #90a4ae; color: white; padding: 12px 35px; border-radius: 6px; font-weight: bold; display: inline-block;">Нет в наличии</span>
+            {% endif %}
+        </div>
+
+        <div class="detail-desc">
+            <strong>Описание лакомства:</strong><br>
+            {{ berry.description }}
+        </div>
+
+        <h3 style="margin-top: 30px; color: #37474f;">🌾 Карточка поставщика дикоросов</h3>
+        <table class="supplier-table">
+            <tbody>
+                <tr>
+                    <td style="width: 30%;"><strong>Наименование поставщика</strong></td>
+                    <td>{{ berry.supplier.company_name }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Регион промысла</strong></td>
+                    <td>{{ berry.supplier.region }}</td>
+                </tr>
+                <tr>
+                    <td><strong>ИНН предприятия</strong></td>
+                    <td><code>{{ berry.supplier.company_card.inn }}</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Юридический адрес</strong></td>
+                    <td>{{ berry.supplier.company_card.legal_address }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="max-width: 600px; margin: 40px auto 0 auto; width: 100%;">
+
+            <h3 style="color: #37474f; border-top: 2px solid #e0e0e0; padding-top: 20px; text-align: left;">💬 Отзывы покупателей</h3>
+
+            <!-- Вывод списка комментариев -->
+            <div style="margin-top: 15px; width: 100%;">
+                {% for comment in comments %}
+                    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e0e0e0;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #78909c; margin-bottom: 5px;">
+                            <strong>👤 {{ comment.author_name }}</strong>
+                            <span>📅 {{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                        <p style="font-size: 0.95rem; margin-bottom: 0; text-align: left;">{{ comment.text }}</p>
+                    </div>
+                {% empty %}
+                    <p style="color: #90a4ae; margin-bottom: 20px; text-align: left;">Оставьте первый отзыв об этом таежном лакомстве!</p>
+                {% endfor %}
+            </div>
+            <h4 style="margin-top: 25px; color: #37474f; text-align: left; width: 100%;">Написать комментарий</h4>
+            <form method="post" style="width: 100%; margin-top: 10px;">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div style="margin-bottom: 12px; text-align: left;">
+                        <label style="display: block; font-size: 0.9rem; font-weight: bold; margin-bottom: 4px; color: #37474f;">{{ field.label }}</label>
+                        {{ field }}
+
+                        <!-- ВЫВОД ОШИБОК ВАЛИДАЦИИ ДЛЯ КАЖДОГО ПОЛЯ КОММЕНТАРИЯ -->
+                        {% if field.errors %}
+                            <div style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px; font-weight: 600; background: #ffebee; padding: 4px 8px; border-radius: 4px; border-left: 3px solid #d32f2f;">
+                                {{ field.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn-catalog" style="background: #0288d1; border: none; cursor: pointer; padding: 10px 24px; font-size: 0.9rem; display: block; margin-top: 15px;">Отправить отзыв</button>
+            </form>
+
+        </div>
+        <!-- =================================================== -->
+
+    </div>
+{% endblock %}

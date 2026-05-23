@@ -1,0 +1,35 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Оформление заказа — {{ berry.name }}{% endblock %}
+
+{% block content %}
+    <div class="detail-box" style="max-width: 550px;">
+        <a href="{% url 'shop:berry_detail' berry.slug %}" class="back-link">← Вернуться к описанию</a>
+
+        <h1 class="detail-title" style="font-size: 1.8rem; margin-bottom: 20px;">🛒 Оформление заказа</h1>
+        <p style="margin-bottom: 20px; font-size: 1.05rem;">Вы приобретаете: <strong>{{ berry.name }} в сахаре</strong> ({{ berry.weight }} г) за <strong>{{ berry.price }} ₽/шт.</strong></p>
+
+        <form method="post" style="width: 100%;">
+            {% csrf_token %}
+
+            <!-- скрытое поле товара, чтобы знать ID -->
+            {{ form.berry }}
+
+            {% for field in form %}
+                {% if not field.is_hidden %}
+                    <div style="margin-bottom: 15px; text-align: left;">
+                        <label style="display: block; font-weight: bold; margin-bottom: 5px; color: #37474f;">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px; font-weight: 600;">
+                                {{ field.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <button type="submit" class="btn-catalog" style="width: 100%; border: none; cursor: pointer; padding: 12px; margin-top: 10px;">Подтвердить заказ</button>
+        </form>
+    </div>
+{% endblock %}
